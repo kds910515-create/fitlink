@@ -260,8 +260,11 @@
   }
 
   /* ───────── 결과 ───────── */
+  var secN = 0;
   function head(cls, title, right) {
-    return '<div class="sec-head ' + cls + '"><i></i><b>' + title + '</b>' + (right ? '<span>' + right + '</span>' : '') + '</div>';
+    secN++;
+    return '<div class="sec-head ' + cls + '"><em>' + secN + '</em><b>' + title + '</b>' +
+      (right ? '<span>' + right + '</span>' : '') + '</div>';
   }
   function ln(t, s) {
     return '<div class="row-i"><div><div class="b">' + t + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div></div>';

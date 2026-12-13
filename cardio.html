@@ -394,8 +394,11 @@
   }
 
   /* ───────── 결과 ───────── */
+  var secN = 0;
   function head(cls, title, right) {
-    return '<div class="sec-head ' + cls + '"><i></i><b>' + title + '</b>' + (right ? '<span>' + right + '</span>' : '') + '</div>';
+    secN++;
+    return '<div class="sec-head ' + cls + '"><em>' + secN + '</em><b>' + title + '</b>' +
+      (right ? '<span>' + right + '</span>' : '') + '</div>';
   }
   function ln(t, s) {
     return '<div class="row-i"><div><div class="b">' + t + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div></div>';
@@ -407,6 +410,7 @@
   function render(a, c) {
     var H = [];
     var W = c.weeks;
+    secN = 0;   // 다시 그릴 때 번호 초기화
 
     if (c.scr.level !== 'ok') {
       H.push('<div class="note ' + (c.scr.level === 'stop' ? 'r' : 'a') + '" style="margin:20px 0 0">' +

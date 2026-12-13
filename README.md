@@ -29,14 +29,15 @@ fitlink/
 | 공개 주소 | https://kds910515-create.github.io/fitlink/ |
 | OG 미리보기 이미지 | `img/og.png` (800×420) |
 | 앱 아이콘 / PWA | `manifest.json` + `img/icon-*.png` |
-| 접속 통계 | **미설정** — `assets/analytics.js` 의 `GA_ID` 한 줄만 채우면 켜짐 |
+| 접속 통계 | **켜짐** — GA4 `G-JQ9DNNVWKX` (속성 `horse-muscle` / 스트림 `동수헬수`) |
 | 제휴 상품 | **미설정** — `assets/sponsors.json` |
 
-### 통계 켜기 (반응 보려면 필수)
+### 통계 보는 곳
 
-1. https://analytics.google.com → 속성 만들기 → 데이터 스트림 → 웹
-2. 받은 측정 ID(`G-`로 시작)를 `assets/analytics.js` 의 `GA_ID` 에 붙여넣기
-3. `bash fitlink/deploy.sh`
+https://analytics.google.com → 속성 `horse-muscle`
+
+- **실시간** 메뉴 — 지금 접속자. 설치 직후 확인용
+- **보고서 → 참여도 → 이벤트** — 아래 이벤트별 횟수 (하루 이틀 뒤부터 쌓임)
 
 들어오는 이벤트 — 어디서 이탈하는지 바로 보입니다.
 

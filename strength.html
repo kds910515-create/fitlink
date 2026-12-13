@@ -82,16 +82,16 @@
      ═══════════════════════════════════ */
   var LIB = {
     gym: {
-      squat:    { n: '바벨 스쿼트',          p: '하체 전반',     t: 'comp', b: 'lower', r: 0.50, cue: '무릎은 발끝 방향, 허벅지가 바닥과 평행까지' },
-      legpress: { n: '레그프레스',            p: '허벅지 앞',     t: 'comp', b: 'lower', r: 1.00, cue: '무릎을 끝까지 펴서 잠그지 않기' },
-      rdl:      { n: '루마니안 데드리프트',    p: '햄스트링·엉덩이', t: 'comp', b: 'lower', r: 0.42, cue: '허리를 굽히지 말고 엉덩이를 뒤로 밀기' },
-      hipthrust:{ n: '힙 쓰러스트',           p: '엉덩이',       t: 'comp', b: 'lower', r: 0.55, cue: '턱을 당기고 갈비뼈가 들리지 않게' },
+      squat:    { n: '바벨 스쿼트',          p: '하체 전반',     t: 'comp', b: 'lower', r: 0.50, cue: '허벅지가 바닥과 평행까지' },
+      legpress: { n: '레그프레스',            p: '허벅지 앞',     t: 'comp', b: 'lower', r: 1.00, cue: '무릎을 끝까지 펴지 않기' },
+      rdl:      { n: '루마니안 데드리프트',    p: '햄스트링·엉덩이', t: 'comp', b: 'lower', r: 0.42, cue: '허리 말지 말고 엉덩이를 뒤로' },
+      hipthrust:{ n: '힙 쓰러스트',           p: '엉덩이',       t: 'comp', b: 'lower', r: 0.55, cue: '갈비뼈가 들리지 않게' },
       lunge:    { n: '덤벨 런지',             p: '하체·균형',    t: 'comp', b: 'lower', r: 0.12, each: true },
       legcurl:  { n: '레그컬',               p: '햄스트링',     t: 'iso',  b: 'lower', r: 0.25 },
       calf:     { n: '카프레이즈',            p: '종아리',       t: 'iso',  b: 'lower', r: 0.35 },
-      bench:    { n: '벤치프레스',            p: '가슴',        t: 'comp', b: 'upper', r: 1.00, cue: '견갑골을 모으고 가슴 아래쪽으로 내리기' },
+      bench:    { n: '벤치프레스',            p: '가슴',        t: 'comp', b: 'upper', r: 1.00, cue: '견갑골 모으고 가슴 아래로' },
       incline:  { n: '인클라인 덤벨 프레스',   p: '가슴 위쪽',    t: 'comp', b: 'upper', r: 0.32, each: true },
-      ohp:      { n: '오버헤드 프레스',        p: '어깨',        t: 'comp', b: 'upper', r: 0.62, cue: '갈비뼈가 앞으로 열리지 않게 복부에 힘' },
+      ohp:      { n: '오버헤드 프레스',        p: '어깨',        t: 'comp', b: 'upper', r: 0.62, cue: '갈비뼈 열리지 않게 복부에 힘' },
       latpull:  { n: '랫풀다운',             p: '등 넓이',      t: 'comp', b: 'upper', r: 0.80 },
       row:      { n: '시티드 케이블 로우',     p: '등 두께',      t: 'comp', b: 'upper', r: 0.85 },
       facepull: { n: '페이스 풀',             p: '후면 어깨',    t: 'iso',  b: 'upper', r: 0.25 },
@@ -101,14 +101,14 @@
       plank:    { n: '플랭크',               p: '코어',        t: 'core' }
     },
     home: {
-      squat:    { n: '고블릿 스쿼트',         p: '하체 전반',    t: 'comp', b: 'lower', r: 0.18, cue: '덤벨을 가슴 앞에 세워 들고 상체를 세운 채로' },
+      squat:    { n: '고블릿 스쿼트',         p: '하체 전반',    t: 'comp', b: 'lower', r: 0.18, cue: '덤벨을 가슴 앞에, 상체는 세워서' },
       legpress: { n: '불가리안 스플릿 스쿼트', p: '허벅지·엉덩이', t: 'comp', b: 'lower', r: 0.10, each: true },
       rdl:      { n: '덤벨 루마니안 데드리프트', p: '햄스트링',   t: 'comp', b: 'lower', r: 0.20, each: true },
-      hipthrust:{ n: '덤벨 힙 쓰러스트',       p: '엉덩이',      t: 'comp', b: 'lower', r: 0.30, cue: '소파·벤치에 등을 기대고' },
+      hipthrust:{ n: '덤벨 힙 쓰러스트',       p: '엉덩이',      t: 'comp', b: 'lower', r: 0.30, cue: '소파에 등을 기대고' },
       lunge:    { n: '덤벨 리버스 런지',       p: '하체·균형',   t: 'comp', b: 'lower', r: 0.12, each: true },
-      legcurl:  { n: '슬라이딩 레그컬',         p: '햄스트링',    t: 'iso',  b: 'lower', cue: '수건이나 양말을 발밑에 깔고 미끄러뜨리며 수행. 힘들면 8~10회만 해도 충분합니다' },
+      legcurl:  { n: '슬라이딩 레그컬',         p: '햄스트링',    t: 'iso',  b: 'lower', cue: '발밑에 수건 깔고 미끄러뜨리기' },
       calf:     { n: '한 발 카프레이즈',       p: '종아리',      t: 'iso',  b: 'lower' },
-      bench:    { n: '덤벨 플로어 프레스',      p: '가슴',       t: 'comp', b: 'upper', r: 0.35, each: true, cue: '팔꿈치가 바닥에 닿으면 멈췄다가 밀기' },
+      bench:    { n: '덤벨 플로어 프레스',      p: '가슴',       t: 'comp', b: 'upper', r: 0.35, each: true, cue: '팔꿈치가 바닥에 닿으면 밀기' },
       incline:  { n: '푸시업 (발 올리기)',      p: '가슴 위쪽',   t: 'comp', b: 'upper' },
       ohp:      { n: '덤벨 숄더 프레스',       p: '어깨',       t: 'comp', b: 'upper', r: 0.22, each: true },
       latpull:  { n: '밴드 풀다운',           p: '등 넓이',     t: 'comp', b: 'upper' },
@@ -547,8 +547,11 @@
     });
   }
 
+  var secN = 0;
   function head(cls, title, right) {
-    return '<div class="sec-head ' + cls + '"><i></i><b>' + title + '</b>' + (right ? '<span>' + right + '</span>' : '') + '</div>';
+    secN++;
+    return '<div class="sec-head ' + cls + '"><em>' + secN + '</em><b>' + title + '</b>' +
+      (right ? '<span>' + right + '</span>' : '') + '</div>';
   }
   function ln(t, s) {
     return '<div class="row-i"><div><div class="b">' + t + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div></div>';
@@ -577,7 +580,7 @@
     var lvAvg = c.grades.length
       ? Math.round(c.grades.reduce(function (s, g) { return s + g.lv; }, 0) / c.grades.length) : null;
     var DS = [
-      '지금이 제일 빨리 느는 구간이에요. 8주면 눈에 띄게 바뀝니다.',
+      '지금이 제일 빨리 느는 구간이에요.',
       '기본 동작만 익히면 금방 따라잡혀요.',
       '기본은 됩니다. 여기서부터는 <b>기록을 적는 사람</b>이 이겨요.',
       '또래보다 좋습니다. 8~12주마다 종목을 바꿔주세요.',
@@ -631,12 +634,12 @@
     /* 안 해도 되는 것 */
     H.push(head('a', '이건 안 해도 돼요') +
       '<div class="card"><div class="rows">' +
-      ln('BCAA 따로 사 먹기', '단백질을 충분히 먹고 있으면 추가 효과가 없어요.') +
+      ln('BCAA', '단백질을 충분히 먹으면 추가 효과가 없어요.') +
       ln('운동 직후 30분 “골든타임”', '하루 총 단백질이 훨씬 중요합니다.') +
-      ln('매번 종목 바꾸기', '같은 종목을 반복해야 중량이 올라요. 8~12주마다 바꾸세요.') +
-      (c.sex === 'F' ? ln('무거운 걸 들면 몸이 커진다?', '안 커집니다. 같은 체중에서 라인이 잡히는 쪽으로 가요.') : '') +
-      ln('매 세트 끝까지 밀어붙이기', '마지막 세트 빼고는 1~3회 남기고 멈추는 게 나아요.') +
-      (a.goal === 'fat' ? ln('감량 중에 무게 낮추고 횟수만 늘리기', '근육을 지키는 신호는 중량이에요. 무게는 유지하세요.') : '') +
+      ln('매번 종목 바꾸기', '같은 종목을 반복해야 중량이 올라요.') +
+      (c.sex === 'F' ? ln('무거운 걸 들면 커진다?', '안 커집니다. 라인이 잡히는 쪽으로 가요.') : '') +
+      ln('매 세트 끝까지 밀어붙이기', '마지막 세트 빼고 1~3회 남기세요.') +
+      (a.goal === 'fat' ? ln('감량 중 무게 낮추기', '근육을 지키는 신호는 중량입니다.') : '') +
       '</div></div>');
 
     /* 멈춤 */
@@ -655,9 +658,9 @@
     H.push(head('v', '근력만으론 부족해요') +
       '<div class="stack">' +
       '<div class="card"><div class="rows">' +
-      ln('근력운동은 심폐체력을 거의 못 올려요', '수명과 가장 관련 깊은 체력 지표는 심폐체력입니다. 둘은 서로 대체되지 않아요.') +
-      ln('단백질 — 하루 체중 1kg당 1.6g', '70kg이면 약 112g. 한 끼에 몰아 먹기보다 끼니마다 나눠서.') +
-      ln('수면이 부족하면 중량이 안 올라요', '프로그램을 바꾸기 전에 잠부터 확인하세요.') +
+      ln('근력은 심폐체력을 못 올려요', '둘은 서로 대체되지 않습니다.') +
+      ln('단백질 — 하루 체중 1kg당 1.6g', '70kg이면 약 112g. 끼니마다 나눠서.') +
+      ln('잠이 부족하면 중량이 안 올라요') +
       '</div></div>' +
       '<a class="btn accent" href="cardio.html" style="text-decoration:none">유산소 셋팅하러 가기 →</a>' +
       '<a class="btn ghost" href="index.html" style="text-decoration:none">처음으로</a>' +
@@ -697,11 +700,11 @@
       '<div><div class="v o">' + roundLoad(c.leg1) + '<small>kg</small></div><div class="k">레그프레스</div></div>' +
       '<div><div class="v w">' + Math.round(c.p.pct[0] * 100) + '–' + Math.round(c.p.pct[1] * 100) + '<small>%</small></div><div class="k">내 목표 강도</div></div>' +
       '</div>' +
-      '<div class="cfoot">한 번에 들 수 있는 최대 무게(1RM)를 기준으로<br>실제 들 무게를 계산합니다</div>' +
+      '<div class="cfoot">한 번에 들 수 있는 최대 무게(1RM) 기준</div>' +
       '</div>' +
       '<div class="card"><div class="tablewrap"><table class="t">' +
       '<tr><th>강도</th><th>가능 반복</th><th>벤치</th><th>레그프레스</th></tr>' + rows + '</table></div>' +
-      '<div class="note b" style="margin-top:11px"><b>무게 찾는 법</b> — 딱 10회가 간신히 되면 75%, 8회면 80%, 12회면 70%예요. 목표 횟수 채우고도 2회 더 되면 가벼운 겁니다.</div>' +
+      '<div class="note b" style="margin-top:11px"><b>무게 찾는 법</b> — 딱 10회 되는 무게가 75%, 8회면 80%. 목표 횟수 채우고 2회 더 되면 가벼운 겁니다.</div>' +
       (c.measured ? '' : '<div class="note a" style="margin-top:8px">추정값이에요. 첫날은 <b>20% 낮춰서</b> 시작하세요.</div>') +
       '</div></div>';
   }
@@ -712,12 +715,11 @@
     return head('g', '맨몸은 무게 대신 난이도', EXP_SHORT[a.exp] + ' → ' + lv + '단계') +
       '<div class="stack"><div class="card"><div class="rows">' +
       ln('① 단계 올리기', '무릎 푸시업 → 정자세 → 발 올리기. 효과가 가장 큽니다.') +
-      ln('② 한쪽만 쓰기', '양발 스쿼트 → 한 발. 부하가 거의 2배가 돼요.') +
-      ln('③ 천천히 내려가기', '내려가는 데 3초. 가장 쉬운 방법이에요.') +
+      ln('② 한쪽만 쓰기', '양발 → 한 발. 부하가 거의 2배가 돼요.') +
+      ln('③ 천천히 내려가기', '내려가는 데 3초.') +
       ln('④ 반복·세트 늘리기', '위 세 가지를 다 썼을 때 마지막으로.') +
       '</div></div>' +
-      '<div class="note b">목표 횟수를 <b>모든 세트에서 2회 이상 여유 있게</b> 채우면 다음 단계로. 절반도 안 되면 한 단계 내려오세요.</div>' +
-      '<div class="note">하체는 체중만으론 금방 가벼워져요. 가방에 책을 넣어 메거나 덤벨 한 쌍(여 5~10kg / 남 10~20kg)이 있으면 훨씬 빠릅니다.</div>' +
+      '<div class="note b">목표 횟수를 <b>모든 세트에서 2회 이상 여유 있게</b> 채우면 다음 단계로.</div>' +
       '</div>';
   }
 
@@ -768,8 +770,8 @@
     return head('', '주 ' + a.days + '회 프로그램', order) +
       '<div class="stack">' +
       '<div class="note b">' + intro + '</div>' + cards +
-      '<div class="note"><b>순서대로 하세요.</b> 큰 종목(스쿼트·벤치·로우)을 먼저, 팔·어깨 보조 운동을 나중에.</div>' +
-      '<div class="note"><b>워밍업</b> — 가벼운 유산소 5분 + 해당 종목 50% 무게로 10회, 70%로 5회. 이건 세트 수에 안 넣어요.</div>' +
+      '<div class="note"><b>표의 위에서 아래 순서대로.</b> 큰 종목 먼저, 팔·어깨는 나중에.<br>' +
+      '<b>워밍업</b> — 유산소 5분 + 해당 종목 50% 무게 10회, 70% 5회 (세트 수에 미포함)</div>' +
       '</div>';
   }
 
@@ -788,11 +790,11 @@
     return head('v', '무게는 언제 올리나') +
       '<div class="stack">' +
       '<div class="card">' +
-      '<div class="note b"><span class="hd">2-for-2 규칙</span>목표 반복보다 <b>2회를 더</b>, <b>2번 연속</b> 성공하면 그때 올립니다.</div>' +
+      '<div class="note b"><span class="hd">2-for-2 규칙</span>목표 반복보다 <b>2회 더</b>, <b>2번 연속</b> 성공하면 올립니다.</div>' +
       '<div class="rows" style="margin-top:12px">' +
-      ln('올리는 폭은 상체 2.5kg / 하체 5kg', '작게 올릴수록 오래 갑니다.') +
-      ln('3번 연속 제자리면 10% 낮추기', '버티는 것보다 한 발 물러나는 게 빨라요.') +
-      ln('매번 기록하세요', '기록이 없으면 이 규칙을 쓸 수가 없어요.') +
+      ln('올리는 폭 — 상체 2.5kg / 하체 5kg') +
+      ln('3번 연속 제자리면 10% 낮추기') +
+      ln('매번 기록하세요', '기록이 없으면 이 규칙을 못 씁니다.') +
       '</div></div>' +
       '<div class="card"><div class="card-t">' + c.weeks + '주 뒤 목표</div>' +
       '<div class="ba" style="margin-top:10px">' +
@@ -807,11 +809,11 @@
   /* 부상 */
   function injSec(a, c) {
     var T = {
-      shoulder: ['어깨', '팔을 머리 위로 올리는 동작이 제일 부담돼요. 팔꿈치를 몸통 쪽으로 45도만 벌리고, 손바닥이 마주보는 그립을 쓰세요.'],
-      back: ['허리', '무게가 문제가 아니라 <b>허리가 말리는 게</b> 문제예요. 가슴을 받치는 종목으로 바꾸면 운동을 멈출 필요가 없어요.'],
-      knee: ['무릎', '깊이 앉을수록 부담이 커져요. <b>무릎 90도까지만</b> 하고, 통증이 다음 날까지 남으면 더 줄이세요.'],
-      wrist: ['손목', '바벨은 손목 각도가 고정돼 부담이 커요. 덤벨·중립그립으로 바꾸고 플랭크는 팔꿈치로.'],
-      neck: ['목', '랫풀다운을 목 뒤로 내리지 마세요. 턱을 살짝 당기고 시선은 정면~약간 아래로.']
+      shoulder: ['어깨', '팔꿈치를 몸통 쪽 45도로, 손바닥이 마주보는 그립으로.'],
+      back: ['허리', '무게가 아니라 <b>허리가 말리는 게</b> 문제예요. 가슴을 받치는 종목으로.'],
+      knee: ['무릎', '<b>무릎 90도까지만.</b> 통증이 다음 날까지 남으면 더 줄이세요.'],
+      wrist: ['손목', '바벨 대신 덤벨·중립그립. 플랭크는 팔꿈치로.'],
+      neck: ['목', '랫풀다운을 목 뒤로 내리지 마세요. 턱은 살짝 당기고.']
     };
     return head('a', '불편한 부위 — 이렇게 피하세요') +
       '<div class="card"><div class="rows">' +
