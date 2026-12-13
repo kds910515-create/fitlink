@@ -271,6 +271,7 @@
     imgBtn.onclick = function () {
       var b = this;
       b.innerHTML = '<b>만드는 중…</b>';
+      if (global.fitTrack) global.fitTrack('share', { page: o.slug });
       FS.shareCard(o.card(), 'fitlink-' + o.slug + '.png').then(function (r) {
         b.innerHTML = r === 'shared'
           ? '<b>✓ 공유했어요</b>'
@@ -281,6 +282,7 @@
 
     el.querySelector('[data-a="cal"]').onclick = function () {
       el.querySelector('[data-cal]').classList.toggle('hidden');
+      if (global.fitTrack) global.fitTrack('remind', { page: o.slug });
     };
 
     el.querySelector('[data-a="ics"]').onclick = function () {

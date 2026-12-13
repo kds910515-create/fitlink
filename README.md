@@ -48,24 +48,31 @@ fitlink/
 입력값은 **서버로 전송되지 않고** 브라우저 안에서만 계산됨.
 유산소 → 근력으로 넘어갈 때만 성별·나이·키·몸무게를 `localStorage`에 남겨 재입력을 생략.
 
-## 배포
+## 배포 — 이미 올라가 있음
 
-### Netlify (가장 간단 · 레퍼런스와 동일)
-1. https://app.netlify.com/drop 접속
-2. `fitlink` 폴더를 브라우저에 **드래그 앤 드롭**
-3. 바로 주소가 나옴 → Site settings에서 이름 변경 (예: `joeun-fit.netlify.app`)
+**https://kds910515-create.github.io/fitlink/**
 
-### Vercel
+- GitHub Pages / 공개 저장소 `kds910515-create/fitlink`
+- 이 폴더(`claude-work/fitlink/`)가 **원본**이고, 위 저장소는 배포용 복사본입니다.
+- `claude-work` 는 비공개 저장소(대시보드 포함)라 **거기엔 Pages를 켜지 않았습니다.**
+
+### 수정한 걸 다시 올릴 때
+
 ```bash
-cd fitlink && npx vercel --prod
+bash fitlink/deploy.sh
 ```
-> 과거 이 저장소에서 Vercel 자동배포가 조용히 멈춘 적이 있음 (GitHub App 저장소 접근 권한 누락).
-> GitHub 연동으로 배포한다면 Vercel → Settings → Git에서 **이 저장소에 접근 권한이 있는지** 먼저 확인할 것.
+
+복사 → 커밋 → 푸시까지 한 번에 합니다. 반영까지 30초~1분.
 
 ### 로컬 확인
+
 ```bash
 npx serve fitlink -l 4321
 ```
+
+### 나중에 도메인을 붙이고 싶다면
+저장소 Settings → Pages → Custom domain. 또는 Netlify로 옮겨도 됩니다
+(https://app.netlify.com/drop 에 폴더 드래그 — 이때 `deploy.sh` 는 지우고 올리세요).
 
 ## 반드시 지킬 것 (결정 사항)
 

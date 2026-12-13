@@ -8,6 +8,18 @@
 <meta property="og:title" content="나만의 유산소 셋팅 — 1분이면 끝">
 <meta property="og:description" content="트레드밀 몇으로 맞춰야 할까? 내 숫자를 바로 알려드립니다.">
 <meta name="fitlink:site" content="kds910515-create.github.io/fitlink">
+<meta name="theme-color" content="#F4F6FA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="핏링크">
+<meta property="og:image" content="https://kds910515-create.github.io/fitlink/img/og.png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="420">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="핏링크">
 <link rel="stylesheet" href="assets/base.css">
 </head>
 <body>
@@ -53,6 +65,7 @@
   <section id="result" class="wrap-wide hidden"></section>
 </main>
 
+<script src="assets/analytics.js"></script>
 <script src="assets/engine.js"></script>
 <script src="assets/quiz.js"></script>
 <script src="assets/share.js"></script>
@@ -166,6 +179,7 @@
   ];
 
   $('#startBtn').onclick = function () {
+    if (window.fitTrack) fitTrack('start', { page: 'cardio' });
     $('#intro').classList.add('hidden');
     $('#quiz').classList.remove('hidden');
     window.scrollTo(0, 0);
@@ -218,6 +232,7 @@
       localStorage.setItem('fitlink.profile', JSON.stringify({
         sex: a.sex, age: a.age, h: a.h, w: a.w, habit: a.habit, health: a.health, ts: Date.now() }));
     } catch (e) {}
+    if (window.fitTrack) fitTrack('result', { page: 'cardio' });
     $('#quiz').classList.add('hidden');
     $('#bar').style.width = '100%';
     $('#backBtn').style.display = 'none';

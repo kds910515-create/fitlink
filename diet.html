@@ -8,6 +8,18 @@
 <meta property="og:title" content="나만의 식단 셋팅 — 1분이면 끝">
 <meta property="og:description" content="하루 몇 kcal, 단백질 몇 g? 그리고 내 식습관에서 뭐가 부족한지.">
 <meta name="fitlink:site" content="kds910515-create.github.io/fitlink">
+<meta name="theme-color" content="#F4F6FA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="핏링크">
+<meta property="og:image" content="https://kds910515-create.github.io/fitlink/img/og.png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="420">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="핏링크">
 <link rel="stylesheet" href="assets/base.css">
 </head>
 <body>
@@ -54,6 +66,7 @@
   <section id="result" class="wrap-wide hidden"></section>
 </main>
 
+<script src="assets/analytics.js"></script>
 <script src="assets/engine.js"></script>
 <script src="assets/quiz.js"></script>
 <script src="assets/share.js"></script>
@@ -121,6 +134,7 @@
   }
 
   function begin(pre) {
+    if (window.fitTrack) fitTrack('start', { page: 'diet' });
     $('#intro').classList.add('hidden');
     $('#quiz').classList.remove('hidden');
     window.scrollTo(0, 0);
@@ -324,6 +338,7 @@
 
   function finish(a) {
     var c = compute(a);
+    if (window.fitTrack) fitTrack('result', { page: 'diet' });
     $('#quiz').classList.add('hidden');
     $('#bar').style.width = '100%';
     $('#backBtn').style.display = 'none';
