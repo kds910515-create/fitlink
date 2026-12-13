@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>핏링크 — 내 운동, 어디서부터?</title>
+<meta name="description" content="트레드밀 몇으로? 몇 kg로? 1분 만에 내 숫자를 받아보세요. 미국스포츠의학회(ACSM) 기준.">
+<meta property="og:title" content="핏링크 — 내 운동, 어디서부터?">
+<meta property="og:description" content="트레드밀 몇으로? 몇 kg로? 1분이면 끝납니다.">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .hero { padding: 38px 0 0; text-align: center; }
+  .hero h1 { font-size: 28px; line-height: 1.32; }
+  .hero .sub { max-width: 320px; margin: 11px auto 0; font-size: 15px; }
+  .hero .badges { display: flex; justify-content: center; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+
+  .tiles { display: grid; gap: 11px; margin-top: 26px; }
+  .tile {
+    display: flex; align-items: center; gap: 15px; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 16px; box-shadow: var(--sh-s); transition: .14s; position: relative; overflow: hidden;
+  }
+  .tile::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--tc); }
+  .tile:active { transform: scale(.99); }
+  .tile:hover { box-shadow: 0 8px 24px rgba(16,20,32,.1); border-color: var(--tc); }
+  .tile .ic {
+    width: 54px; height: 54px; border-radius: 15px; flex: none; display: grid; place-items: center;
+    font-size: 26px; background: var(--tb); margin-left: 4px;
+  }
+  .tile .tx { flex: 1; min-width: 0; }
+  .tile .tt { font-size: 17px; font-weight: 800; letter-spacing: -.04em; }
+  .tile .td { font-size: 12.5px; color: var(--muted); margin-top: 3px; font-weight: 600; line-height: 1.4; }
+  .tile .go { font-size: 19px; color: #C3CBDA; flex: none; }
+  .tile.soon { opacity: .58; pointer-events: none; }
+  .tile.soon .go { display: none; }
+
+  .t1 { --tc: var(--blue);  --tb: #E7EFFF; }
+  .t2 { --tc: var(--green); --tb: #E3F6EE; }
+  .t3 { --tc: #C9A227;      --tb: #FBF2DC; }
+
+  .howrow { display: flex; gap: 9px; margin-top: 12px; }
+  .howrow > div { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-s); padding: 13px 10px; text-align: center; }
+  .howrow .n { width: 24px; height: 24px; border-radius: 50%; background: var(--blue-s); color: var(--blue-d); font-size: 12px; font-weight: 800; display: grid; place-items: center; margin: 0 auto 7px; }
+  .howrow .t { font-size: 12.5px; font-weight: 800; letter-spacing: -.03em; line-height: 1.35; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">핏<span>링크</span></div>
+    <div class="spacer"></div>
+    <div style="font-size:11.5px;color:var(--muted);font-weight:700">ACSM 기준</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>내 운동,<br>어디서부터 시작하지?</h1>
+    <p class="sub">검색하면 말이 다 다르죠.<br>내 조건에 맞는 <b>숫자</b>만 뽑아드립니다.</p>
+    <div class="badges">
+      <span class="pill b">1분이면 끝</span>
+      <span class="pill">장비 없어도 OK</span>
+      <span class="pill">가입 없음</span>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <a class="tile t1" href="cardio.html">
+      <div class="ic">🏃</div>
+      <div class="tx"><div class="tt">유산소 셋팅</div>
+        <div class="td">트레드밀 속도·경사·시간·목표심박</div></div>
+      <div class="go">›</div>
+    </a>
+
+    <a class="tile t2" href="strength.html">
+      <div class="ic">🏋️</div>
+      <div class="tx"><div class="tt">근력 셋팅</div>
+        <div class="td">몇 kg · 몇 세트 · 몇 회 · 주간 분할</div></div>
+      <div class="go">›</div>
+    </a>
+
+    <a class="tile t3" href="diet.html">
+      <div class="ic">🥗</div>
+      <div class="tx"><div class="tt">식단 셋팅</div>
+        <div class="td">하루 칼로리·단백질 · 내가 부족한 영양소</div></div>
+      <div class="go">›</div>
+    </a>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><i></i><b>이렇게 나옵니다</b></div>
+    <div class="howrow">
+      <div><div class="n">1</div><div class="t">내 체력이<br>어디쯤인지</div></div>
+      <div><div class="n">2</div><div class="t">오늘 바로<br>쓸 설정값</div></div>
+      <div><div class="n">3</div><div class="t">8주 뒤<br>바뀔 숫자</div></div>
+    </div>
+    <div class="console" style="margin-top:11px">
+      <div class="ct">예시 · Treadmill</div>
+      <div class="cg">
+        <div><div class="v">5.5<small>km/h</small></div><div class="k">속도</div></div>
+        <div><div class="v o">4<small>%</small></div><div class="k">경사</div></div>
+        <div><div class="v w">25<small>분</small></div><div class="k">본운동</div></div>
+      </div>
+      <div class="cfoot">“적당히 하세요”가 아니라 <b>이런 숫자</b>로 나옵니다</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head a"><i></i><b>자주 묻는 것</b></div>
+    <div class="stack">
+      <details class="acc"><summary>장비가 없어도 되나요?</summary><div class="body">
+        <p style="font-size:13.5px;color:var(--ink2);line-height:1.6">됩니다. 측정을 건너뛰면 추정식으로 계산해요.
+        다만 한 번 측정해두면 <b>8주 뒤 비교할 기준점</b>이 생깁니다. 측정 방법도 안에서 알려드려요.</p>
+      </div></details>
+
+      <details class="acc"><summary>믿고 바로 운동해도 되나요?</summary><div class="body">
+        <p style="font-size:13.5px;color:var(--ink2);line-height:1.6">질환이나 증상을 체크하는 안전 질문이 들어 있어요.
+        해당되면 운동 계획 대신 <b>진료를 먼저 권합니다.</b> 건강한 성인의 운동 계획을 돕는 참고 자료이지 진단이 아닙니다.</p>
+      </div></details>
+
+      <details class="acc"><summary>왜 ACSM 기준인가요?</summary><div class="body">
+        <p style="font-size:13.5px;color:var(--ink2);line-height:1.6">미국스포츠의학회 지침은 전 세계 운동처방의 표준 교과서예요.
+        “누가 그랬다더라”가 아니라 <b>출처를 밝힐 수 있는 숫자</b>를 쓰려고 택했습니다.</p>
+      </div></details>
+
+      <details class="acc"><summary>개인정보가 저장되나요?</summary><div class="body">
+        <p style="font-size:13.5px;color:var(--ink2);line-height:1.6">입력값은 <b>서버로 안 보냅니다.</b> 계산은 전부 내 폰 안에서 끝나요.
+        유산소 → 근력으로 넘어갈 때 다시 입력 안 하도록 기본 정보만 기기에 남습니다.</p>
+      </div></details>
+    </div>
+  </div>
+
+  <footer class="foot">
+    핏링크 · ACSM 기준 운동 설정 도구<br>
+    건강한 성인의 운동 계획을 돕는 참고 자료이며, 의학적 진단·처방·치료를 대신하지 않습니다.
+  </footer>
+</main>
+
+</body>
+</html>

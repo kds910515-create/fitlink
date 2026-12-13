@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>단백질 하루 권장량 · 다이어트 칼로리 계산 | 핏링크</title>
+<meta name="description" content="내 체중·목표에 맞는 하루 칼로리와 단백질 권장량을 1분 만에 계산하고, 지금 식습관에서 뭐가 부족한지 찾아드립니다. 한국인 영양소 섭취기준 기반.">
+<meta property="og:title" content="나만의 식단 셋팅 — 1분이면 끝">
+<meta property="og:description" content="하루 몇 kcal, 단백질 몇 g? 그리고 내 식습관에서 뭐가 부족한지.">
+<meta name="fitlink:site" content="kds910515-create.github.io/fitlink">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="back" id="backBtn" disabled>← 이전</button>
+    <div class="spacer"></div>
+    <div class="brand">핏<span>링크</span> · 식단</div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+</header>
+
+<main>
+  <section id="intro" class="wrap">
+    <div class="step">
+      <div class="eyebrow">한국인 영양소 섭취기준</div>
+      <h1 style="margin-top:9px">하루 몇 kcal,<br>단백질 몇 g?</h1>
+      <p class="sub">식단표는 안 드립니다. 대신 <b>내 목표 숫자</b>와<br><b>지금 뭐가 부족한지</b>를 찾아드려요.</p>
+
+      <div class="stack" style="margin-top:22px">
+        <div class="card">
+          <div class="rows">
+            <div class="row-i"><span class="tag pill b">1</span><div><div class="b">내 하루 칼로리 · 단백질 목표</div></div></div>
+            <div class="row-i"><span class="tag pill b">2</span><div><div class="b">끼니마다 단백질 몇 g씩</div></div></div>
+            <div class="row-i"><span class="tag pill b">3</span><div><div class="b">지금 부족한 영양소 + 채우는 음식</div></div></div>
+          </div>
+        </div>
+        <div class="note">먹을 걸 정해주지 않습니다. <b>뭐가 모자란지</b>만 알려드려요 — 그게 바꾸기 제일 쉽거든요.</div>
+      </div>
+
+      <div class="dock"><div class="dock-in">
+        <button class="btn accent" id="startBtn">시작하기</button>
+        <button class="btn ghost hidden" id="freshBtn">처음부터 새로 입력하기</button>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="wrap hidden">
+    <div id="qmount"></div>
+    <div class="dock"><div class="dock-in" id="qdock"></div></div>
+  </section>
+
+  <section id="result" class="wrap-wide hidden"></section>
+</main>
+
+<script src="assets/engine.js"></script>
+<script src="assets/quiz.js"></script>
+<script src="assets/share.js"></script>
+<script src="assets/sponsor.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+
+  var carried = function (a) { return a._pre !== true; };
+
+  var STEPS = [
+    { when: carried, key: 'sex', type: 'choice', cols: 2, title: '성별을 알려주세요',
+      options: [{ v: 'M', ico: '🙋‍♂️', label: '남성' }, { v: 'F', ico: '🙋‍♀️', label: '여성' }] },
+    { when: carried, type: 'num', title: '나이가 어떻게 되세요?',
+      fields: [{ key: 'age', label: '만 나이', unit: '세', ph: '35', min: 14, max: 90 }] },
+    { when: carried, type: 'num', cols: 2, title: '키와 몸무게는요?',
+      fields: [{ key: 'h', label: '키', unit: 'cm', ph: '170', min: 120, max: 220 },
+               { key: 'w', label: '몸무게', unit: 'kg', ph: '70', min: 30, max: 250, step: '0.1' }] },
+
+    { key: 'goal', type: 'choice', title: '목표가 뭐예요?',
+      options: [
+        { v: 'cut', ico: '⚖️', label: '체지방 줄이기' },
+        { v: 'keep', ico: '🧘', label: '지금 체중 유지' },
+        { v: 'gain', ico: '💪', label: '근육 늘리기' }
+      ] },
+
+    { when: function (a) { return a.goal === 'cut'; }, type: 'num', cols: 2,
+      title: '얼마나, 몇 주 안에요?',
+      fields: [{ key: 'lossKg', label: '감량 목표', unit: 'kg', ph: '6', min: 0.5, max: 60, step: '0.5' },
+               { key: 'weeks', label: '기간', unit: '주', ph: '12', min: 2, max: 104 }] },
+
+    { when: carried, key: 'habit', type: 'choice', title: '운동은 얼마나 하세요?',
+      options: [
+        { v: 'none', ico: '🛋️', label: '거의 안 해요' },
+        { v: 'low', ico: '🚶', label: '주 1~2회 가볍게' },
+        { v: 'mid', ico: '🏃', label: '주 3~4회' },
+        { v: 'high', ico: '🔥', label: '주 4회 이상 빡세게' }
+      ] },
+
+    { key: 'eat', type: 'multi', title: '요즘 식사, 해당되는 걸 다 골라주세요',
+      sub: '여기서 부족한 영양소를 찾습니다.',
+      options: [
+        { v: 'noBreakfast', label: '아침을 자주 거른다' },
+        { v: 'lowProtein', label: '고기·생선·계란·두부를 하루 한 번도 잘 안 먹는다' },
+        { v: 'noDairy', label: '우유·요거트·치즈를 거의 안 먹는다' },
+        { v: 'noVeg', label: '채소를 거의 안 먹는다' },
+        { v: 'noFish', label: '등푸른 생선(고등어·연어)을 주 1회도 안 먹는다' },
+        { v: 'indoor', label: '햇빛 볼 일이 거의 없다 (실내 생활)' },
+        { v: 'eatOut', label: '외식·배달이 주 4회 이상' },
+        { v: 'alcohol', label: '술을 주 3회 이상 마신다' },
+        { v: 'constip', label: '요즘 변비가 있다' },
+        { v: 'veg', label: '채식 위주로 먹는다' },
+        { v: 'none', label: '해당 없음', exclusive: true }
+      ] }
+  ];
+
+  /* ───────── 시작 ───────── */
+  var saved = null, canCarry = false;
+  try { saved = JSON.parse(localStorage.getItem('fitlink.profile') || 'null'); } catch (e) {}
+  if (saved && saved.sex && saved.age && saved.w && Date.now() - saved.ts < 1000 * 60 * 60 * 24 * 30) {
+    canCarry = true;
+    $('#startBtn').textContent = '이어서 시작하기';
+    $('#freshBtn').classList.remove('hidden');
+  }
+
+  function begin(pre) {
+    $('#intro').classList.add('hidden');
+    $('#quiz').classList.remove('hidden');
+    window.scrollTo(0, 0);
+    var init = pre
+      ? { _pre: true, sex: saved.sex, age: saved.age, h: saved.h, w: saved.w, habit: saved.habit || 'low' }
+      : {};
+    var q = new Quiz({ mount: $('#qmount'), dock: $('#qdock'), bar: $('#bar'), backBtn: $('#backBtn'),
+      steps: STEPS, initial: init, onFinish: finish });
+    $('#backBtn').onclick = function () { q.back(); };
+  }
+  $('#startBtn').onclick = function () { begin(canCarry); };
+  $('#freshBtn').onclick = function () { begin(false); };
+
+  /* ───────── 계산 ───────── */
+  var GOAL = { cut: '체지방 줄이기', keep: '체중 유지', gain: '근육 늘리기' };
+
+  /* 재료 하나로 만들 수 있는 것 — [요리, 단백질g, 조리분] */
+  var COOK = {
+    '계란': [['계란찜 (3개)', 18, 10], ['스크램블 + 토스트', 20, 5], ['계란말이', 18, 10], ['계란장조림 (5개)', 30, 30]],
+    '참치캔': [['참치마요 덮밥', 22, 5], ['참치김치찌개', 26, 15], ['참치 주먹밥', 18, 10], ['참치 두부전', 25, 15]],
+    '두부': [['두부김치', 22, 15], ['순두부찌개 + 계란', 20, 15], ['두부 스테이크', 25, 15], ['콩비지찌개', 18, 20]],
+    '돼지고기 (앞다리·목살)': [['제육볶음', 32, 20], ['수육', 35, 40], ['돼지고기 김치찌개', 28, 25], ['두루치기', 30, 20]],
+    '닭다리살': [['닭볶음탕', 30, 30], ['닭갈비', 32, 20], ['간장 닭다리 구이', 30, 25], ['닭개장', 28, 35]],
+    '소고기': [['불고기', 32, 20], ['소고기 미역국', 25, 30], ['소고기 장조림', 30, 40], ['소고기 숙주볶음', 28, 15]],
+    '고등어 · 연어': [['고등어구이', 22, 10], ['연어 스테이크', 25, 10], ['고등어조림', 22, 20], ['연어 덮밥', 26, 10]],
+    '우유 · 그릭요거트': [['그릭요거트 볼 + 견과', 15, 3], ['프로틴 라떼', 12, 2], ['요거트 스무디', 14, 5]],
+    '콩 · 렌틸': [['렌틸 카레', 18, 25], ['콩밥 (한 공기)', 8, 0], ['검은콩 두유 스무디', 14, 5]]
+  };
+
+  /* 가성비 — [식품, 단백질g, 대략 가격, 조리] */
+  var VALUE = [
+    ['프로틴 1스쿱', 24, 1200, '0분'],
+    ['계란 10구', 60, 4000, '삶기 10분'],
+    ['닭다리살 500g', 95, 6500, '굽기 15분'],
+    ['돼지 앞다리 500g', 100, 7000, '볶기 15분'],
+    ['두부 1모', 20, 1500, '0분'],
+    ['우유 1L', 32, 2800, '0분'],
+    ['참치캔 3입', 45, 4500, '0분'],
+    ['그릭요거트 1개', 10, 2500, '0분']
+  ];
+
+  /* 외식·배달 — [메뉴, 단백질g] */
+  var EAT_GOOD = [['돼지국밥', 30], ['삼겹살 1인분', 32], ['닭갈비 1인분', 30], ['제육덮밥', 28],
+                  ['김치찌개 정식', 25], ['회덮밥', 25], ['쌀국수 (양지)', 20], ['마라탕 (고기·두부 추가)', 25]];
+  var EAT_BAD = [['김밥 1줄', 10], ['짜장면', 15], ['라면', 10], ['떡볶이 1인분', 8]];
+
+  function compute(a) {
+    var sex = a.sex, age = a.age, w = a.w, h = a.h;
+    var E = a.eat || [];
+    var has = function (k) { return E.indexOf(k) > -1; };
+    var bmi = FIT.bmi(w, h);
+    var af = FIT.ACTIVITY_FACTOR[a.habit];
+    var bmr = FIT.bmr(sex, w, h, age);
+    var tdee = bmr * af;
+
+    // 체지방이 많으면 실제 체중이 아니라 기준 체중으로 단백질을 잡는다
+    var refW = bmi > 25 ? (h / 100) * (h / 100) * 24 : w;
+
+    var pg = a.goal === 'keep' ? 1.4 : 1.8;
+    var pLo = a.goal === 'keep' ? 1.2 : 1.6;
+    var pHi = a.goal === 'keep' ? 1.6 : a.goal === 'gain' ? 2.2 : 2.0;
+    var protein = Math.round(refW * pg / 5) * 5;
+
+    // 지금 먹고 있을 양 추정
+    var cur = sex === 'M' ? 1.15 : 1.0;
+    if (has('lowProtein')) cur -= 0.30;
+    if (has('noDairy')) cur -= 0.10;
+    if (has('noBreakfast')) cur -= 0.15;
+    if (has('veg')) cur -= 0.15;
+    cur = Math.max(0.7, cur);
+    var curP = Math.round(w * cur / 5) * 5;
+    var gap = Math.max(0, protein - curP);
+
+    // 칼로리
+    var kcal, deficit = 0, weeks = a.weeks ? Math.max(2, Math.round(a.weeks)) : 12, fast = false;
+    if (a.goal === 'cut') {
+      deficit = (a.lossKg * FIT.KCAL_PER_KG_FAT) / weeks / 7;
+      var perWeek = a.lossKg / weeks;
+      fast = perWeek > 1 || (perWeek / w) * 100 > 1;
+      var floor = sex === 'M' ? 1500 : 1200;
+      kcal = Math.max(floor, tdee - deficit);
+      if (tdee - deficit < floor) fast = true;
+    } else if (a.goal === 'gain') {
+      kcal = tdee + 300;
+    } else kcal = tdee;
+    kcal = Math.round(kcal / 10) * 10;
+
+    // 끼니 배분
+    var meals = has('noBreakfast') ? 3 : 4;   // 3끼 or 3끼+간식
+    var perMeal = Math.round(protein / meals / 5) * 5;
+
+    /* 단백질 외 — 사람들이 몰라서 안 먹는 게 아니라 안 먹는 것들. 한 줄씩만. */
+    var others = [];
+    if (has('indoor')) others.push({ tag: 'vitd', n: '비타민D',
+      s: '팔·다리 드러내고 <b>주 2~3회 15분</b> 햇빛. 음식으로는 거의 안 채워져서, 실내 생활이면 하루 10㎍(400IU) 보충이 현실적이에요.' });
+    if (has('noDairy')) others.push({ tag: 'calcium', n: '칼슘',
+      s: '<b>우유나 요거트 하루 한 번</b>이면 거의 해결됩니다(200ml에 220mg). 속이 불편하면 락토프리나 치즈·요거트 쪽으로.' });
+    if (has('noVeg') || has('constip')) others.push({ tag: 'fiber', n: '식이섬유',
+      s: '<b>흰쌀 절반을 현미로</b> 바꾸는 것만으로 꽤 올라갑니다. 끼니마다 채소 한 줌 추가하면 충분해요.' });
+    if (has('noFish')) others.push({ tag: 'omega3', n: '오메가3',
+      s: '<b>주 2회 고등어나 연어 한 토막.</b> 들기름·견과류는 체내 전환율이 낮아서 생선 대체가 잘 안 됩니다.' });
+    if (sex === 'F' && age < 51) others.push({ tag: 'iron', n: '철분',
+      s: '소고기·시금치를 <b>비타민C와 같이</b>. 커피·녹차랑 같이 먹으면 흡수가 떨어집니다(하루 14mg).' });
+
+    var why = a.goal === 'cut' ? '적게 먹으면 근육부터 빠집니다. 단백질이 그걸 막아줘요.'
+      : a.goal === 'gain' ? '운동은 자극이고 단백질은 재료예요. 재료가 없으면 안 늘어납니다.'
+      : '나이 들수록 근육이 줄어드는 걸 막아주는 게 단백질입니다.';
+
+    /* 줄여야 할 것 */
+    var cut = [];
+    if (has('eatOut')) cut.push({ n: '나트륨', s: '외식·배달이 잦으면 하루 목표(2,300mg)를 쉽게 넘깁니다. 라면 1개 1,800mg, 짜장면 한 그릇 2,400mg이에요. 국물을 남기는 것만으로 절반이 줄어듭니다.' });
+    if (has('alcohol')) cut.push({ n: '술', s: '소주 1병 약 400kcal, 맥주 500ml 약 200kcal예요. 칼로리보다 더 문제는 <b>다음 날 수면과 회복</b>이라, 감량과 근육 둘 다 손해입니다.' });
+    if (has('eatOut')) cut.push({ n: '숨은 칼로리', s: '소스·드레싱·음료가 하루 300~500kcal를 조용히 올립니다. 여기부터 줄이는 게 제일 안 아파요.' });
+
+    return {
+      sex: sex, age: age, w: w, h: h, bmi: bmi, bmr: Math.round(bmr), tdee: Math.round(tdee),
+      goal: a.goal, kcal: kcal, deficit: Math.round(deficit), weeks: weeks, fast: fast,
+      protein: protein, pLo: Math.round(refW * pLo / 5) * 5, pHi: Math.round(refW * pHi / 5) * 5,
+      curP: curP, gap: gap, refW: Math.round(refW), useRef: bmi > 25,
+      meals: meals, perMeal: perMeal, others: others, cut: cut, why: why,
+      tags: (gap >= 10 ? ['protein'] : []).concat(others.map(function (i) { return i.tag; }))
+    };
+  }
+
+  /* ───────── 결과 ───────── */
+  function head(cls, title, right) {
+    return '<div class="sec-head ' + cls + '"><i></i><b>' + title + '</b>' + (right ? '<span>' + right + '</span>' : '') + '</div>';
+  }
+  function ln(t, s) {
+    return '<div class="row-i"><div><div class="b">' + t + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div></div>';
+  }
+
+  /* ★ 단백질 채우기 */
+  function cookList(key) {
+    return '<table class="t">' + COOK[key].map(function (r) {
+      return '<tr><td><b>' + r[0] + '</b></td>' +
+        '<td style="text-align:right;white-space:nowrap">' + r[1] + 'g</td>' +
+        '<td style="text-align:right;color:var(--muted);white-space:nowrap">' + (r[2] === 0 ? '바로' : r[2] + '분') + '</td></tr>';
+    }).join('') + '</table>';
+  }
+
+  function proteinSec(c) {
+    if (c.gap < 10) {
+      return head('g', '단백질은 충분해요') +
+        '<div class="card"><div class="note g"><b>지금 식사로 거의 채워지고 있습니다.</b> ' +
+        '하루 ' + c.protein + 'g 선만 유지하시면 돼요. 끼니마다 ' + c.perMeal + 'g씩 나눠 드시는 것만 신경 쓰세요.</div></div>';
+    }
+
+    var keys = Object.keys(COOK);
+    var s = head('a', '단백질 채우기', '하루 ' + c.gap + 'g 더');
+
+    s += '<div class="stack">' +
+      '<div class="note b"><span class="hd">닭가슴살 안 드셔도 됩니다</span>' +
+      c.why + ' 그런데 닭가슴살을 먹어야 근육이 생기는 건 아니에요. ' +
+      '<b>평소 먹는 한식으로도 충분히 채워집니다</b> — 아래가 그 방법이에요.</div>';
+
+    /* ① 재료로 찾기 */
+    s += '<div class="card"><div class="card-t">① 냉장고에 있는 걸로</div>' +
+      '<div class="sec-sub" style="margin-bottom:11px">재료를 고르면 그걸로 만들 수 있는 걸 알려드려요.</div>' +
+      '<div class="selwrap"><select id="cookSel">' +
+      keys.map(function (k, i) { return '<option' + (i === 0 ? ' selected' : '') + '>' + k + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="tablewrap" id="cookList" style="margin-top:12px">' + cookList(keys[0]) + '</div>' +
+      '<div class="note" style="margin-top:10px"><b>닭가슴살 대신 닭다리살.</b> 100g당 단백질은 3g 정도 낮고 칼로리는 조금 높지만, ' +
+      '끝까지 먹게 되는 쪽이 결국 이깁니다.</div></div>';
+
+    /* ② 가성비 · 간단 */
+    s += '<div class="card"><div class="card-t">② 가성비 · 조리 없이</div>' +
+      '<div class="sec-sub" style="margin-bottom:11px">1,000원으로 살 수 있는 단백질 순서예요.</div>' +
+      '<div class="tablewrap"><table class="t">' +
+      '<tr><th>식품</th><th style="text-align:right">단백질</th><th style="text-align:right">1,000원당</th><th style="text-align:right">조리</th></tr>' +
+      VALUE.filter(function (r) { return r[0].indexOf('프로틴') === -1; })
+        .sort(function (x, y) { return (y[1] / y[2]) - (x[1] / x[2]); }).map(function (r) {
+        var per = (r[1] / r[2] * 1000).toFixed(0);
+        return '<tr><td><b>' + r[0] + '</b></td>' +
+          '<td style="text-align:right;white-space:nowrap">' + r[1] + 'g</td>' +
+          '<td style="text-align:right;white-space:nowrap" class="hl">' + per + 'g</td>' +
+          '<td style="text-align:right;color:var(--muted);white-space:nowrap">' + r[3] + '</td></tr>';
+      }).join('') + '</table></div>' +
+      '<div class="note" style="margin-top:10px">가격은 <b>대략치</b>예요. 조리 0분짜리(계란·우유·두부·참치캔)를 집에 두면 ' +
+      '“오늘 단백질 못 챙겼네” 하는 날이 확 줄어듭니다.</div>' +
+      '<div class="note" style="margin-top:8px"><b>프로틴 파우더는 1,000원당 20g</b>으로 가성비 자체는 1등이에요. ' +
+      '다만 포만감이 거의 없어서 끼니를 대체하긴 어렵습니다 — <b>끼니로 채우고 모자란 만큼</b> 쓰는 게 맞아요.</div></div>';
+
+    /* ③ 외식·배달 */
+    s += '<div class="card"><div class="card-t">③ 밖에서 사 먹을 때</div>' +
+      '<div class="sec-sub" style="margin-bottom:11px">메뉴만 바꿔도 하루치가 거의 해결됩니다.</div>' +
+      '<div class="tablewrap"><table class="t">' +
+      EAT_GOOD.map(function (r) {
+        return '<tr><td>' + r[0] + '</td><td style="text-align:right" class="hl"><b>' + r[1] + 'g</b></td></tr>';
+      }).join('') + '</table></div>' +
+      '<div class="note a" style="margin-top:11px"><b>생각보다 적은 것들</b> — ' +
+      EAT_BAD.map(function (r) { return r[0] + ' ' + r[1] + 'g'; }).join(' · ') +
+      '. 여기에 <b>계란 2개나 두유 하나만 추가</b>해도 10g 넘게 올라가요.</div></div>';
+
+    s += '<div class="note g"><b>순서는 음식이 먼저입니다.</b> 그래도 모자라는 양만 보충제로 메우세요. ' +
+      '보충제는 더 먹는다고 더 좋아지는 게 아니라, <b>빈 칸을 채우는 용도</b>예요.</div>';
+
+    return s + '</div>';
+  }
+
+  function finish(a) {
+    var c = compute(a);
+    $('#quiz').classList.add('hidden');
+    $('#bar').style.width = '100%';
+    $('#backBtn').style.display = 'none';
+    var out = $('#result');
+    out.classList.remove('hidden');
+    out.innerHTML = render(a, c);
+    window.scrollTo(0, 0);
+    out.querySelector('#again').onclick = function () { location.reload(); };
+
+    var sel = out.querySelector('#cookSel');
+    if (sel) sel.onchange = function () {
+      out.querySelector('#cookList').innerHTML = cookList(sel.value);
+    };
+
+    FitShare.mount(out.querySelector('#sharebox'), {
+      slug: '식단',
+      days: 28,
+      icsTitle: '핏링크 — 식단 4주 점검',
+      icsDesc: '체중과 식습관을 다시 체크해보세요. 목표: 하루 ' + c.kcal + 'kcal · 단백질 ' + c.protein + 'g',
+      card: function () {
+        return {
+          tag: '식단',
+          title: '내 하루 목표는\n' + c.kcal.toLocaleString() + 'kcal · 단백질 ' + c.protein + 'g',
+          ring: { value: c.protein + 'g', unit: '하루 단백질', pct: Math.min(100, Math.round(c.curP / c.protein * 100)),
+            color: c.gap >= 10 ? '#C47A08' : '#0E9A6C' },
+          stats: [
+            { v: c.kcal.toLocaleString(), k: '하루 칼로리' },
+            { v: c.perMeal + 'g', k: '끼니당 단백질' },
+            { v: c.gap > 0 ? '+' + c.gap + 'g' : '충분', k: c.gap > 0 ? '지금보다 더' : '단백질 상태',
+              color: c.gap >= 10 ? '#C47A08' : '#0E9A6C' }
+          ],
+          lines: [
+            GOAL[c.goal] + (c.gap >= 10 ? ' · 단백질 하루 ' + c.gap + 'g 부족' : ' · 단백질은 충분'),
+            '한국인 영양소 섭취기준으로 계산'
+          ]
+        };
+      }
+    });
+
+    FitSponsor.mount(out.querySelector('#sponsorbox'), c.tags, head);
+  }
+
+  function render(a, c) {
+    var H = [];
+
+    /* 히어로 */
+    H.push('<div style="padding:20px 0 0"><div class="hero-card">' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">' +
+      '<span class="pill b">' + GOAL[c.goal] + '</span>' +
+      '<span class="pill">' + (c.sex === 'M' ? '남' : '여') + ' ' + c.age + '세</span>' +
+      (c.goal === 'cut' ? '<span class="pill">' + c.weeks + '주</span>' : '') + '</div>' +
+      '<div class="console" style="box-shadow:none">' +
+      '<div class="ct">하루 목표</div><div class="cg">' +
+      '<div><div class="v">' + c.kcal.toLocaleString() + '<small>kcal</small></div><div class="k">칼로리</div></div>' +
+      '<div><div class="v o">' + c.protein + '<small>g</small></div><div class="k">단백질</div></div>' +
+      '<div><div class="v w">' + c.perMeal + '<small>g</small></div><div class="k">끼니당 단백질</div></div>' +
+      '</div><div class="cfoot">기초대사량 ' + c.bmr.toLocaleString() + ' · 활동 포함 소비 ' + c.tdee.toLocaleString() + ' kcal' +
+      (c.goal === 'cut' ? '<br>하루 <b>' + c.deficit.toLocaleString() + 'kcal</b> 적자로 ' + c.weeks + '주 계획' : '') +
+      '</div></div>' +
+      '<div class="note" style="margin-top:12px;background:#fff">단백질 권장 범위는 <b>' + c.pLo + '~' + c.pHi + 'g</b>예요. ' +
+      (c.useRef ? '체지방이 많으면 실제 체중이 아니라 <b>기준 체중(' + c.refW + 'kg)</b>으로 잡는 게 맞습니다.'
+                : '체중 1kg당 계산한 값입니다.') + '</div>' +
+      '</div></div>');
+
+    if (c.fast) {
+      H.push('<div class="note r" style="margin-top:10px"><span class="hd">⚠️ 감량 속도가 너무 빨라요</span>' +
+        '주 1kg(또는 체중의 1%)을 넘기면 근육과 수분이 먼저 빠집니다. 기간을 늘리는 쪽을 권합니다.</div>');
+    }
+
+    H.push('<div class="sec"><div id="sharebox"></div></div>');
+
+    /* 끼니 배분 */
+    var labels = c.meals === 4 ? ['아침', '점심', '저녁', '간식'] : ['점심', '저녁', '간식'];
+    var wts = c.meals === 4 ? [0.28, 0.30, 0.30, 0.12] : [0.38, 0.40, 0.22];
+    var chick = Math.round(c.perMeal / 23 * 100 / 10) * 10;
+    var chick2 = Math.max(30, Math.round((c.perMeal - 12) / 23 * 100 / 10) * 10);
+    H.push(head('g', '끼니마다 이만큼', '단백질 기준') +
+      '<div class="strip">' + labels.map(function (l, i) {
+        return '<div class="' + (i === 1 ? 'mainstep' : '') + '"><div class="s1">' + l + '</div>' +
+          '<div class="s2">' + c.perMeal + 'g</div><div class="s3">약 ' + Math.round(c.kcal * wts[i] / 10) * 10 + 'kcal</div></div>';
+      }).join('') + '</div>' +
+      '<div class="note" style="margin-top:9px"><b>한 끼 ' + c.perMeal + 'g이면</b> — 닭가슴살 ' + chick + 'g 정도, ' +
+      '또는 <b>계란 2개 + 닭가슴살 ' + chick2 + 'g</b>, 또는 두부 한 모 + 참치캔 하나쯤이에요.</div>' +
+      (c.meals === 3 ? '<div class="note a" style="margin-top:8px">아침을 거르시니 <b>점심·저녁·간식</b> 세 번으로 나눴어요. 한 번에 40g을 넘기면 잘 안 쓰이니, 간식 한 번이 생각보다 중요합니다.</div>' : ''));
+
+    /* ★ 단백질 — 메인 */
+    H.push(proteinSec(c));
+
+    /* 나머지는 한 줄씩만 */
+    if (c.others.length) {
+      H.push(head('', '이것도 비어 있어요', '한 줄 요약') +
+        '<div class="card"><div class="rows">' +
+        c.others.map(function (o) { return ln(o.n, o.s); }).join('') +
+        '</div>' +
+        '<div class="note" style="margin-top:11px">다 아는 얘기죠. 그래서 <b>한 줄씩만</b> 적었어요. ' +
+        '단백질 하나만 제대로 잡아도 나머지는 대부분 따라옵니다.</div></div>');
+    }
+
+    /* 줄일 것 */
+    if (c.cut.length) {
+      H.push(head('r', '줄이면 바로 효과 보는 것') +
+        '<div class="card"><div class="rows">' + c.cut.map(function (x) { return ln(x.n, x.s); }).join('') + '</div></div>');
+    }
+
+    /* 굳이 안 사도 되는 것 */
+    H.push(head('a', '굳이 안 사도 되는 것') +
+      '<div class="card"><div class="rows">' +
+      ln('다이어트 보조제', '가르시니아·카르니틴·CLA·녹차추출물 — 체중 감소 효과가 없거나 있어도 아주 작습니다. 같은 돈이면 단백질에 쓰세요.') +
+      ln('디톡스 주스 · 해독 프로그램', '해독은 간과 신장이 이미 하고 있어요. 며칠 굶는 것과 같습니다.') +
+      ln('“체지방 감소” 적힌 일반식품', '건강기능식품 마크가 없으면 그 문구는 기능성 인정을 받은 게 아닙니다.') +
+      ln('고함량 비타민C 메가도스', '필요량을 넘으면 대부분 소변으로 나갑니다.') +
+      ln('끼니를 전부 쉐이크로', '2주는 되는데 2개월은 안 됩니다. 돌아올 때 더 먹게 돼요.') +
+      '</div></div>');
+
+    /* 협찬 */
+    H.push('<div class="sec"><div id="sponsorbox"></div></div>');
+
+    /* 다음 */
+    H.push(head('v', '식단만으론 부족해요') +
+      '<div class="stack"><div class="card"><div class="rows">' +
+      ln('먹는 것만 줄이면 근육도 같이 빠져요', '근력운동이 "빠지는 게 지방이 되게" 만들어줍니다.') +
+      ln('유산소는 적자를 만드는 속도를 올려줘요', '식단이 주력, 유산소가 가속 장치입니다.') +
+      '</div></div>' +
+      '<a class="btn accent" href="strength.html" style="text-decoration:none">근력 셋팅하러 가기 →</a>' +
+      '<a class="btn line" href="cardio.html" style="text-decoration:none">유산소 셋팅하러 가기 →</a>' +
+      '<a class="btn ghost" href="index.html" style="text-decoration:none">처음으로</a>' +
+      '</div>');
+
+    H.push('<details class="acc" style="margin-top:22px"><summary>어떤 기준으로 계산했나요?</summary><div class="body">' +
+      '<ul class="bul">' +
+      '<li><b>영양소 권장량</b> — 2020 한국인 영양소 섭취기준 (보건복지부·한국영양학회)</li>' +
+      '<li><b>기초대사량</b> — Mifflin-St Jeor 공식</li>' +
+      '<li><b>단백질</b> — 운동하는 성인 기준 체중 1kg당 1.2~2.2g (ISSN·ACSM)</li>' +
+      '<li><b>감량 속도</b> — 주 0.5~1kg, 체중의 1% 이내 (ACSM Position Stand)</li>' +
+      '</ul>' +
+      '<div class="note" style="margin-top:10px">모두 <b>추정값</b>이고, 지금 먹는 양은 선택하신 식습관으로 <b>대략 계산</b>한 것입니다. ' +
+      '질환이 있거나 약을 드시는 중이면 의사·영양사와 상의하세요. 진단이나 치료를 대신하지 않습니다.</div>' +
+      '</div></details>');
+
+    H.push('<div style="margin-top:14px"><button class="btn line" id="again">조건 바꿔서 다시 보기</button></div>');
+    H.push('<footer class="foot">핏링크 · 식단 셋팅<br>건강한 성인의 식사 계획을 돕는 참고 자료이며 의학적 진단·처방이 아닙니다.</footer>');
+    return H.join('');
+  }
+})();
+</script>
+</body>
+</html>
