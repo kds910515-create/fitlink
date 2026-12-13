@@ -20,14 +20,39 @@ fitlink/
     └── sponsors.json ★ 협찬 제품은 이 파일만 고치면 됩니다
 ```
 
-## 배포 후 꼭 할 것
+## 출시 상태 (2026-12-13)
 
-`cardio / strength / diet` 세 파일 head의 이 줄에 **도메인을 넣으세요.**
-공유 이미지 하단에 찍히는 주소입니다. 비워두면 "핏링크"만 나옵니다.
+공개 배포 완료. 링크를 던지면 **카톡 미리보기 카드**가 뜨고, 홈화면에 추가하면 앱처럼 열립니다.
 
-```html
-<meta name="fitlink:site" content="">
-```
+| 항목 | 상태 |
+|---|---|
+| 공개 주소 | https://kds910515-create.github.io/fitlink/ |
+| OG 미리보기 이미지 | `img/og.png` (800×420) |
+| 앱 아이콘 / PWA | `manifest.json` + `img/icon-*.png` |
+| 접속 통계 | **미설정** — `assets/analytics.js` 의 `GA_ID` 한 줄만 채우면 켜짐 |
+| 제휴 상품 | **미설정** — `assets/sponsors.json` |
+
+### 통계 켜기 (반응 보려면 필수)
+
+1. https://analytics.google.com → 속성 만들기 → 데이터 스트림 → 웹
+2. 받은 측정 ID(`G-`로 시작)를 `assets/analytics.js` 의 `GA_ID` 에 붙여넣기
+3. `bash fitlink/deploy.sh`
+
+들어오는 이벤트 — 어디서 이탈하는지 바로 보입니다.
+
+| 이벤트 | 의미 |
+|---|---|
+| `start` | 시작하기를 눌렀다 |
+| `result` | **결과까지 도달했다** ← 완주율. 제일 중요 |
+| `share` | 결과 이미지를 저장·공유했다 |
+| `remind` | 재측정 알림을 걸었다 |
+| `outlink` | 다른 셋팅 페이지로 넘어갔다 |
+
+### 이미지를 다시 만들려면
+
+`img/` 의 PNG들은 브라우저 캔버스로 생성한 것입니다. 디자인을 바꾸려면
+임시 수신 서버(`scratchpad/imgsink.js`)를 띄우고 캔버스에서 POST 하는 방식을 썼습니다.
+간단히는 같은 크기(OG 800×420, 아이콘 192/512/180)로 직접 만들어 덮어써도 됩니다.
 
 ## 협찬 붙이기
 

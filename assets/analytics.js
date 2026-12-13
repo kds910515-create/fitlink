@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
 
-  var GA_ID = '';   // ← 예: 'G-XXXXXXXXXX'
+  var GA_ID = 'G-JQ9DNNVWKX';   // 핏링크 (속성: horse-muscle / 스트림: 동수헬수)
 
   if (GA_ID) {
     var s = document.createElement('script');
